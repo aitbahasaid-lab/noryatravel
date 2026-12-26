@@ -1,0 +1,222 @@
+:root {
+  --terracotta: #c4552d;
+  --bleu: #2b3a8f;
+  --sable: #f4e9d8;
+  --texte: #2d2a26;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--sable);
+  color: var(--texte);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--bleu);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 32px;
+}
+.logo {
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.logo span { color: var(--terracotta); }
+.site-header nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  padding-bottom: 4px;
+}
+.site-header nav a:hover,
+.site-header nav a.active { border-bottom: 2px solid var(--terracotta); }
+
+/* ---------- Contenu ---------- */
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+h1 { color: var(--bleu); margin-bottom: 8px; }
+.intro { margin-bottom: 24px; }
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.carte {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+.carte:hover { transform: translateY(-4px); }
+
+.carte-bandeau {
+  height: 120px;
+  background: linear-gradient(135deg, var(--terracotta), var(--bleu));
+}
+.carte-corps {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.carte h2 { font-size: 1.15rem; color: var(--bleu); }
+.carte .duree { font-size: 0.9rem; color: #6b6259; }
+.carte .description { font-size: 0.95rem; flex: 1; }
+.carte .prix { font-weight: 700; color: var(--terracotta); font-size: 1.1rem; }
+
+.bouton {
+  display: inline-block;
+  text-align: center;
+  background: var(--terracotta);
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+.bouton:hover { background: #a8431f; }
+
+.message { margin-top: 20px; font-weight: 600; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--bleu);
+  color: #fff;
+  text-align: center;
+  padding: 16px;
+}
+.retour {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--bleu);
+  text-decoration: none;
+}
+.retour:hover { text-decoration: underline; }
+
+#detail h2 { margin: 28px 0 12px; color: var(--bleu); }
+
+.etapes { padding-left: 24px; }
+.etapes li { margin-bottom: 10px; }
+/* ---------- Page d'accueil ---------- */
+.hero {
+  background: linear-gradient(rgba(43, 58, 143, 0.75), rgba(196, 85, 45, 0.75));
+  color: #fff;
+  text-align: center;
+  padding: 90px 20px;
+}
+.hero-contenu { max-width: 700px; margin: 0 auto; }
+.hero h1 { color: #fff; font-size: 2.4rem; margin-bottom: 16px; }
+.hero p { font-size: 1.15rem; margin-bottom: 28px; }
+.hero .bouton { background: #fff; color: var(--terracotta); font-weight: 700; }
+.hero .bouton:hover { background: var(--sable); }
+
+.titre-section {
+  color: var(--bleu);
+  text-align: center;
+  margin: 40px 0 24px;
+}
+
+.avantages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.avantage {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.avantage h3 { color: var(--terracotta); margin-bottom: 8px; }
+
+.appel {
+  background: var(--bleu);
+  color: #fff;
+  text-align: center;
+  border-radius: 12px;
+  padding: 40px 20px;
+  margin-top: 48px;
+}
+.appel h2 { margin-bottom: 8px; }
+.appel p { margin-bottom: 20px; }
+/* ---------- Formulaire ---------- */
+.formulaire {
+  background: #fff;
+  max-width: 600px;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.formulaire label { font-weight: 600; color: var(--bleu); margin-top: 8px; }
+.formulaire input,
+.formulaire textarea {
+  padding: 10px;
+  border: 1px solid #c9bfae;
+  border-radius: 8px;
+  font: inherit;
+}
+.formulaire input:focus,
+.formulaire textarea:focus {
+  outline: 2px solid var(--terracotta);
+  border-color: transparent;
+}
+.formulaire button { margin-top: 16px; border: none; cursor: pointer; font: inherit; }
+.formulaire button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.retour-formulaire { margin-top: 8px; font-weight: 600; }
+.retour-formulaire.succes { color: #2e7d32; }
+.retour-formulaire.erreur { color: #c62828; }
+/* ---------- Réservation ---------- */
+.reserver-ligne {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.reserver-ligne input {
+  width: 70px;
+  padding: 8px;
+  border: 1px solid #c9bfae;
+  border-radius: 8px;
+  font: inherit;
+}
+.reserver-ligne .bouton { border: none; cursor: pointer; font: inherit; flex: 1; }
+.reserver-ligne .bouton:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.tableau-defilant { overflow-x: auto; }
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.tableau th, .tableau td { padding: 12px 14px; text-align: left; }
+.tableau th { background: var(--bleu); color: #fff; }
+.tableau tr:nth-child(even) td { background: #faf5ec; }

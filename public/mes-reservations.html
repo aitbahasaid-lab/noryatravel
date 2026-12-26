@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes réservations – noryatravel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">norya<span>travel</span></a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="circuits.html">Circuits</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="contact.html">Contact</a>
+      <a href="mes-reservations.html" class="active">Mes réservations</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Mes réservations</h1>
+    <p id="message" class="message"></p>
+
+    <div class="tableau-defilant">
+      <table id="tableau" class="tableau" hidden>
+        <thead>
+          <tr>
+            <th>Circuit</th><th>Départ</th><th>Retour</th>
+            <th>Personnes</th><th>Total</th><th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="corps-tableau"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 noryatravel – Projet de développement web</p>
+  </footer>
+
+  <script src="js/mes-reservations.js"></script>
+</body>
+</html>

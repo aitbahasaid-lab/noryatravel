@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Détail du circuit – noryatravel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">norya<span>travel</span></a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="circuits.html" class="active">Circuits</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <a href="circuits.html" class="retour">← Retour aux circuits</a>
+    <p id="message" class="message"></p>
+
+    <section id="detail" hidden>
+      <h1 id="titre"></h1>
+      <p id="infos" class="intro"></p>
+      <p id="description"></p>
+
+      <h2>Programme</h2>
+      <ol id="etapes" class="etapes"></ol>
+
+      <h2>Dates de départ</h2>
+      <div id="departs" class="grille"></div>
+      <p id="retour-reservation" class="retour-formulaire" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 noryatravel – Projet de développement web</p>
+  </footer>
+
+  <script src="js/circuit.js"></script>
+</body>
+</html>
