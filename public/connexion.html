@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion – noryatravel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="entete"></header>
+
+  <main class="container">
+    <h1>Connexion</h1>
+
+    <form id="form-connexion" class="formulaire" novalidate>
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="mot_de_passe">Mot de passe</label>
+      <input type="password" id="mot_de_passe" required>
+
+      <button type="submit" class="bouton">Se connecter</button>
+      <p id="retour" class="retour-formulaire" role="status"></p>
+      <p>Pas encore de compte ? <a href="inscription.html">S'inscrire</a></p>
+    </form>
+  </main>
+
+  <footer id="pied"></footer>
+
+  <script src="js/layout.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

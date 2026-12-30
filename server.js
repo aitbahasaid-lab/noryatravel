@@ -235,7 +235,10 @@ app.get('/api/mes-reservations', verifierToken, async (req, res) => {
   try {
     const [rows] = await pool.query(
       `SELECT r.id_reservation, r.date_reservation, r.nombre_personnes, r.montant_total, r.statut,
-              d.date_depart, d.date_retour, c.titre
+              d.date_depart, d.date_retour, c.titre,
+              (SELECT p.statut FROM paiement p
+               WHERE p.id_reservation = r.id_reservation
+               ORDER BY p.id_paiement DESC LIMIT 1) AS statut_paiement
        FROM reservation r
        JOIN depart d  ON d.id_depart  = r.id_depart
        JOIN circuit c ON c.id_circuit = d.id_circuit
@@ -249,7 +252,99 @@ app.get('/api/mes-reservations', verifierToken, async (req, res) => {
     res.status(500).json({ erreur: 'Erreur serveur' });
   }
 });
+app.get('/api/destinations', async (req, res) => {
+  try {
+    const [rows] = await pool.query('SELECT * FROM destination ORDER BY pays, ville');
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ erreur: 'Erreur serveur' });
+  }
+});
+// ----- Une réservation du client connecté (pour la page de paiement) -----
+app.get('/api/reservations/:id', verifierToken, async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      `SELECT r.id_reservation, r.nombre_personnes, r.montant_total, r.statut,
+              d.date_depart, d.date_retour, c.titre
+       FROM reservation r
+       JOIN depart d  ON d.id_depart  = r.id_depart
+       JOIN circuit c ON c.id_circuit = d.id_circuit
+       WHERE r.id_reservation = ? AND r.id_utilisateur = ?`,
+      [req.params.id, req.utilisateur.id]
+    );
+    if (!rows[0]) return res.status(404).json({ erreur: 'Réservation introuvable.' });
+    res.json(rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ erreur: 'Erreur serveur' });
+  }
+});
 
+// ----- Paiement (simulé) -----
+app.post('/api/paiements', verifierToken, async (req, res) => {
+  const idReservation = Number(req.body.id_reservation);
+  const methode = req.body.methode_paiement;
+
+  if (!Number.isInteger(idReservation) || !['carte', 'virement', 'especes'].includes(methode)) {
+    return res.status(400).json({ erreur: 'Réservation ou mode de paiement invalide.' });
+  }
+
+  const connexion = await pool.getConnection();
+  try {
+    await connexion.beginTransaction();
+
+    // La réservation doit appartenir au client connecté
+    const [reservations] = await connexion.query(
+      'SELECT * FROM reservation WHERE id_reservation = ? AND id_utilisateur = ? FOR UPDATE',
+      [idReservation, req.utilisateur.id]
+    );
+    const reservation = reservations[0];
+
+    if (!reservation) {
+      await connexion.rollback();
+      return res.status(404).json({ erreur: 'Réservation introuvable.' });
+    }
+    if (reservation.statut !== 'en_attente') {
+      await connexion.rollback();
+      return res.status(409).json({ erreur: 'Cette réservation ne peut plus être payée.' });
+    }
+
+    // Pas de double paiement
+    const [existants] = await connexion.query(
+      "SELECT id_paiement FROM paiement WHERE id_reservation = ? AND statut IN ('en_attente', 'valide')",
+      [idReservation]
+    );
+    if (existants.length > 0) {
+      await connexion.rollback();
+      return res.status(409).json({ erreur: 'Un paiement existe déjà pour cette réservation.' });
+    }
+
+    const statutPaiement = methode === 'carte' ? 'valide' : 'en_attente';
+
+    await connexion.query(
+      `INSERT INTO paiement (montant, methode_paiement, statut, id_reservation)
+       VALUES (?, ?, ?, ?)`,
+      [reservation.montant_total, methode, statutPaiement, idReservation]
+    );
+
+    if (statutPaiement === 'valide') {
+      await connexion.query(
+        "UPDATE reservation SET statut = 'confirmee' WHERE id_reservation = ?",
+        [idReservation]
+      );
+    }
+
+    await connexion.commit();
+    res.status(201).json({ message: 'Paiement enregistré.', statut_paiement: statutPaiement });
+  } catch (err) {
+    await connexion.rollback();
+    console.error(err);
+    res.status(500).json({ erreur: 'Erreur serveur' });
+  } finally {
+    connexion.release();
+  }
+});
 app.listen(PORT, () => {
   console.log(`noryatravel sur http://localhost:${PORT}`);
 });

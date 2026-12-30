@@ -9,6 +9,25 @@ function formaterDate(texte) {
 
 const libelles = { en_attente: 'En attente', confirmee: 'Confirmée', annulee: 'Annulée' };
 
+function creerCelluleAction(r) {
+  const td = document.createElement('td');
+
+  if (r.statut === 'en_attente' && !r.statut_paiement) {
+    const lien = document.createElement('a');
+    lien.className = 'bouton';
+    lien.href = 'paiement.html?id=' + r.id_reservation;
+    lien.textContent = 'Payer';
+    td.appendChild(lien);
+  } else if (r.statut_paiement === 'en_attente') {
+    td.textContent = 'Règlement en attente de réception';
+  } else if (r.statut === 'confirmee') {
+    td.textContent = 'Payée';
+  } else {
+    td.textContent = '—';
+  }
+  return td;
+}
+
 async function charger() {
   const token = localStorage.getItem('token');
   if (!token) {
@@ -25,6 +44,7 @@ async function charger() {
 
     if (reponse.status === 401) {
       localStorage.removeItem('token');
+      localStorage.removeItem('prenom');
       window.location.href = 'connexion.html';
       return;
     }
@@ -55,6 +75,7 @@ async function charger() {
         td.textContent = valeur;
         tr.appendChild(td);
       });
+      tr.appendChild(creerCelluleAction(r));
       corps.appendChild(tr);
     });
   } catch (erreur) {

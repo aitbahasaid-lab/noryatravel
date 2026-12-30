@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paiement – noryatravel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="entete"></header>
+
+  <main class="container">
+    <h1>Paiement</h1>
+    <p id="message" class="message"></p>
+
+    <section id="contenu" hidden>
+      <div class="bloc-texte">
+        <h2 id="titre"></h2>
+        <p id="dates"></p>
+        <p id="personnes"></p>
+        <p id="montant" class="prix"></p>
+      </div>
+
+      <form id="form-paiement" class="formulaire" novalidate>
+        <fieldset class="options-paiement">
+          <legend>Mode de paiement</legend>
+          <label>
+            <input type="radio" name="methode" value="carte" checked>
+            Carte bancaire (paiement simulé, confirmation immédiate)
+          </label>
+          <label>
+            <input type="radio" name="methode" value="virement">
+            Virement bancaire (confirmation après réception)
+          </label>
+          <label>
+            <input type="radio" name="methode" value="especes">
+            Espèces en agence (confirmation après réception)
+          </label>
+        </fieldset>
+
+        <button type="submit" class="bouton" id="bouton-payer">Payer</button>
+        <p id="retour" class="retour-formulaire" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer id="pied"></footer>
+
+  <script src="js/layout.js"></script>
+  <script src="js/paiement.js"></script>
+</body>
+</html>

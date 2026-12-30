@@ -1,30 +1,25 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Destinations — NoryaTravel</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <title>Destinations – noryatravel</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="/">NoryaTravel</a>
-    <nav aria-label="Navigation principale">
-      <a href="/">Accueil</a>
-      <a href="/destinations.html" aria-current="page">Destinations</a>
-      <a href="/contact.html">Contact</a>
-    </nav>
-  </header>
-  <main class="content">
-    <p class="eyebrow">À vous l’évasion</p>
+  <header id="entete"></header>
+
+  <main class="container">
     <h1>Nos destinations</h1>
-    <p>Choisissez votre prochaine aventure.</p>
-    <ul class="destination-list" data-destinations>
-      <li>Marrakech — à partir de 3 500 MAD</li>
-      <li>Istanbul — à partir de 5 200 MAD</li>
-    </ul>
+    <p class="intro">Les villes et les lieux que tu pourras découvrir avec noryatravel.</p>
+
+    <div id="liste-destinations" class="grille"></div>
+    <p id="message" class="message"></p>
   </main>
-  <footer class="site-footer">© <span data-current-year></span> NoryaTravel</footer>
-  <script src="/js/main.js" defer></script>
+
+  <footer id="pied"></footer>
+
+  <script src="js/layout.js"></script>
+  <script src="js/destinations.js"></script>
 </body>
 </html>

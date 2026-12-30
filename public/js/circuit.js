@@ -148,7 +148,9 @@ async function reserver(idDepart, nombrePersonnes, bouton, zoneMessage) {
 
     zoneMessage.className = 'retour-formulaire succes';
     zoneMessage.textContent = 'Réservation enregistrée ! Total : ' + formaterPrix(resultat.montant_total);
-    setTimeout(() => { window.location.href = 'mes-reservations.html'; }, 1500);
+    setTimeout(() => {
+    window.location.href = 'paiement.html?id=' + resultat.id_reservation;
+    }, 1500);
   } catch (erreur) {
     console.error(erreur);
     zoneMessage.className = 'retour-formulaire erreur';

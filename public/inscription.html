@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscription – noryatravel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="entete"></header>
+
+  <main class="container">
+    <h1>Créer un compte</h1>
+
+    <form id="form-inscription" class="formulaire" novalidate>
+      <label for="nom">Nom</label>
+      <input type="text" id="nom" required maxlength="100">
+
+      <label for="prenom">Prénom</label>
+      <input type="text" id="prenom" required maxlength="100">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required maxlength="150">
+
+      <label for="telephone">Téléphone (facultatif)</label>
+      <input type="tel" id="telephone" maxlength="20">
+
+      <label for="mot_de_passe">Mot de passe (8 caractères minimum)</label>
+      <input type="password" id="mot_de_passe" required minlength="8">
+
+      <button type="submit" class="bouton">S'inscrire</button>
+      <p id="retour" class="retour-formulaire" role="status"></p>
+      <p>Déjà un compte ? <a href="connexion.html">Se connecter</a></p>
+    </form>
+  </main>
+
+  <footer id="pied"></footer>
+
+  <script src="js/layout.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
