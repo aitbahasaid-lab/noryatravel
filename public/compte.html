@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon compte – noryatravel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/espace.css">
+</head>
+<body>
+  <header id="entete"></header>
+  <main class="container espace">
+    <div class="ligne">
+      <h1>Mon compte</h1>
+      <a href="mes-reservations.html">Mes réservations →</a>
+    </div>
+    <p id="message" role="status">Chargement…</p>
+    <form class="formulaire" hidden method="post">
+      <h2>Informations personnelles</h2>
+      <label for="email">Adresse de connexion</label>
+      <input id="email" readonly>
+      <label for="prenom">Prénom</label>
+      <input id="prenom" name="prenom" autocomplete="given-name" maxlength="100" required>
+      <label for="nom">Nom</label>
+      <input id="nom" name="nom" autocomplete="family-name" maxlength="100" required>
+      <label for="telephone">Téléphone (facultatif)</label>
+      <input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="20">
+      <button class="bouton">Enregistrer les modifications</button>
+      <output role="status"></output>
+    </form>
+  </main>
+  <footer id="pied"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/espace.js"></script>
+  <script src="js/compte.js"></script>
+</body>
+</html>

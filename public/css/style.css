@@ -270,3 +270,9 @@ h1 { color: var(--bleu); margin-bottom: 8px; }
   margin-top: 8px;
 }
 .formulaire .options-paiement input { width: auto; padding: 0; }
+.nav-compte { flex-wrap: wrap; row-gap: 12px; }
+@media (max-width: 760px) {
+  .site-header nav, .site-header .nav-compte { display: flex; flex-wrap: wrap; gap: 12px; }
+  .site-header nav a, .site-header .nav-compte { margin-left: 0; }
+  .site-header .nav-compte { width: 100%; border: none; padding: 0; }
+}

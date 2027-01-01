@@ -1,87 +1,75 @@
-const message = document.getElementById('message');
-const tableau = document.getElementById('tableau');
-const corps = document.getElementById('corps-tableau');
+const liste = document.querySelector('#liste');
+const message = document.querySelector('#message');
+const filtres = document.querySelector('.filtres');
+const statuts = { en_attente: 'En attente', confirmee: 'Confirmée', annulee: 'Annulée' };
+let reservations = [];
+let filtre = 'toutes';
 
-function formaterDate(texte) {
-  const [annee, mois, jour] = texte.slice(0, 10).split('-');
-  return `${jour}/${mois}/${annee}`;
+function date(valeur) {
+  return new Date(valeur.slice(0, 10) + 'T12:00:00').toLocaleDateString('fr-FR', { dateStyle: 'medium' });
 }
 
-const libelles = { en_attente: 'En attente', confirmee: 'Confirmée', annulee: 'Annulée' };
+function carte(r) {
+  const article = document.querySelector('#voyage').content.firstElementChild.cloneNode(true);
+  const champ = selecteur => article.querySelector(selecteur);
+  champ('small').textContent = 'N° ' + r.id_reservation + ' · Réservé le ' + date(r.date_reservation);
+  champ('strong').textContent = statuts[r.statut];
+  champ('strong').className = r.statut;
+  champ('h2 a').textContent = r.titre;
+  champ('h2 a').href = 'circuit.html?id=' + r.id_circuit;
+  champ('.dates').textContent = date(r.date_depart) + ' → ' + date(r.date_retour);
+  champ('b').textContent = r.nombre_personnes + (r.nombre_personnes > 1 ? ' voyageurs' : ' voyageur')
+    + ' · ' + Number(r.montant_total).toLocaleString('fr-FR') + ' MAD';
 
-function creerCelluleAction(r) {
-  const td = document.createElement('td');
-
-  if (r.statut === 'en_attente' && !r.statut_paiement) {
-    const lien = document.createElement('a');
-    lien.className = 'bouton';
-    lien.href = 'paiement.html?id=' + r.id_reservation;
-    lien.textContent = 'Payer';
-    td.appendChild(lien);
+  const suivi = champ('span');
+  if (r.statut === 'annulee') {
+    champ('.actions').hidden = true;
+  } else if (r.statut_paiement === 'valide') {
+    suivi.textContent = 'Paiement validé';
   } else if (r.statut_paiement === 'en_attente') {
-    td.textContent = 'Règlement en attente de réception';
-  } else if (r.statut === 'confirmee') {
-    td.textContent = 'Payée';
+    suivi.textContent = 'Règlement en attente de réception';
+  } else if (!r.a_venir || r.statut !== 'en_attente') {
+    suivi.textContent = r.a_venir ? 'Réservation confirmée' : 'Départ clôturé';
   } else {
-    td.textContent = '—';
+    suivi.textContent = r.statut_paiement === 'refuse' ? 'Paiement refusé' : 'À régler';
+    champ('.bouton').href = 'paiement.html?id=' + r.id_reservation;
+    champ('.bouton').hidden = false;
+    const bouton = champ('button');
+    bouton.hidden = false;
+    bouton.onclick = async () => {
+      if (!confirm('Annuler « ' + r.titre + ' » du ' + date(r.date_depart) + ' ? Les places seront libérées.')) return;
+      bouton.disabled = true;
+      try {
+        const resultat = await requeteClient('/api/reservations/' + r.id_reservation + '/annulation', 'PATCH');
+        r.statut = 'annulee';
+        afficher();
+        message.textContent = resultat.message;
+      } catch (erreur) {
+        suivi.textContent = erreur.message;
+        bouton.disabled = false;
+      }
+    };
   }
-  return td;
+  return article;
 }
 
-async function charger() {
-  const token = localStorage.getItem('token');
-  if (!token) {
-    window.location.href = 'connexion.html';
-    return;
-  }
-
-  message.textContent = 'Chargement...';
-
-  try {
-    const reponse = await fetch('/api/mes-reservations', {
-      headers: { 'Authorization': 'Bearer ' + token }
-    });
-
-    if (reponse.status === 401) {
-      localStorage.removeItem('token');
-      localStorage.removeItem('prenom');
-      window.location.href = 'connexion.html';
-      return;
-    }
-    if (!reponse.ok) throw new Error('Réponse invalide du serveur');
-
-    const reservations = await reponse.json();
-
-    if (reservations.length === 0) {
-      message.textContent = "Tu n'as pas encore de réservation.";
-      return;
-    }
-
-    message.textContent = '';
-    tableau.hidden = false;
-
-    reservations.forEach((r) => {
-      const tr = document.createElement('tr');
-      const valeurs = [
-        r.titre,
-        formaterDate(r.date_depart),
-        formaterDate(r.date_retour),
-        r.nombre_personnes,
-        Number(r.montant_total).toLocaleString('fr-FR') + ' MAD',
-        libelles[r.statut] || r.statut
-      ];
-      valeurs.forEach((valeur) => {
-        const td = document.createElement('td');
-        td.textContent = valeur;
-        tr.appendChild(td);
-      });
-      tr.appendChild(creerCelluleAction(r));
-      corps.appendChild(tr);
-    });
-  } catch (erreur) {
-    console.error(erreur);
-    message.textContent = 'Impossible de charger tes réservations.';
-  }
+function afficher() {
+  const visibles = reservations.filter(r => filtre === 'toutes' || r.statut === filtre);
+  message.textContent = !reservations.length ? 'Tu n’as pas encore de réservation.'
+    : visibles.length ? '' : 'Aucune réservation pour ce filtre.';
+  liste.replaceChildren(...visibles.map(carte));
 }
 
-charger();
+for (const bouton of filtres.children) {
+  bouton.onclick = () => {
+    filtre = bouton.value;
+    for (const autre of filtres.children) autre.setAttribute('aria-pressed', autre === bouton);
+    afficher();
+  };
+}
+
+requeteClient('/api/mes-reservations').then(resultat => {
+  reservations = resultat;
+  filtres.hidden = !reservations.length;
+  afficher();
+}).catch(erreur => { message.textContent = erreur.message; });

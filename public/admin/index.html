@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration · NoryaTravel</title>
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <aside>
+    <a class="logo" href="/">norya<span>travel</span></a>
+    <small>Administration</small>
+    <nav aria-label="Administration"></nav>
+    <a href="/">Voir le site ↗</a>
+    <button id="sortir">Déconnexion</button>
+  </aside>
+  <main>
+    <header><h1>Tableau de bord</h1><button id="ajout" hidden>+ Ajouter</button></header>
+    <p role="status" id="info">Chargement…</p>
+    <section id="bilan" hidden></section>
+    <section class="bloc" hidden>
+      <header><h2></h2><input type="search" aria-label="Rechercher" placeholder="Rechercher…"></header>
+      <div class="scroll"><table></table></div>
+      <footer><button id="avant">← Précédent</button><span></span><button id="apres">Suivant →</button></footer>
+    </section>
+  </main>
+  <dialog>
+    <form>
+      <h2></h2>
+      <div id="champs"></div>
+      <p role="alert"></p>
+      <footer><button type="button" id="fermer">Fermer</button><button type="submit">Enregistrer</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>

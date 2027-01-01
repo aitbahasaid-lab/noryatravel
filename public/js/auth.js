@@ -74,7 +74,13 @@ if (formConnexion) {
       // On garde le jeton pour les prochaines requêtes (réservation)
       localStorage.setItem('token', resultat.token);
       localStorage.setItem('prenom', resultat.prenom);
-      window.location.href = 'circuits.html';
+      localStorage.setItem('role', resultat.role);
+      if (resultat.role === 'admin') {
+        window.location.href = '/admin/';
+        return;
+      }
+      const retour = new URLSearchParams(location.search).get('retour');
+      window.location.href = ['compte.html', 'mes-reservations.html'].includes(retour) ? retour : 'circuits.html';
     } catch (erreur) {
       console.error(erreur);
       afficherRetour('Impossible de contacter le serveur.', false);

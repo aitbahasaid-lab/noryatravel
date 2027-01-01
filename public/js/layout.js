@@ -45,17 +45,23 @@
     compte.className = 'nav-compte';
 
     if (localStorage.getItem('token')) {
+      if (localStorage.getItem('role') === 'admin') {
+        compte.appendChild(creerLien('/admin/', 'Administration', false));
+      }
       compte.appendChild(
         creerLien('mes-reservations.html', 'Mes réservations', pageCourante === 'mes-reservations.html'));
+
+      compte.appendChild(creerLien('compte.html', 'Mon compte', pageCourante === 'compte.html'));
 
       const deconnexion = document.createElement('a');
       deconnexion.href = '#';
       deconnexion.className = 'bouton-compte';
-      deconnexion.textContent = 'Déconnexion (' + (localStorage.getItem('prenom') || 'moi') + ')';
+      deconnexion.textContent = 'Déconnexion';
       deconnexion.addEventListener('click', (e) => {
         e.preventDefault();
         localStorage.removeItem('token');
         localStorage.removeItem('prenom');
+        localStorage.removeItem('role');
         window.location.href = 'index.html';
       });
       compte.appendChild(deconnexion);

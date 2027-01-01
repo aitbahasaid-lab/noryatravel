@@ -1,0 +1,24 @@
+.espace { max-width: 900px; overflow-wrap: anywhere; }
+.espace [hidden] { display: none; }
+.espace a:not(.bouton), .espace h2 { color: var(--bleu); }
+.espace h2 { font-size: 1.25rem; }
+.espace .bouton { background: #a8431f; }
+.espace input:read-only { background: #f4f3ef; color: #575556; }
+.espace #message:not(:empty) { margin: 12px 0; }
+.ligne, .filtres { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.ligne { justify-content: space-between; }
+.filtres { margin: 20px 0; gap: 8px; }
+.espace button { font: inherit; cursor: pointer; }
+.filtres button { border: 1px solid var(--bleu); background: transparent; color: var(--bleu); padding: 7px 14px; border-radius: 24px; }
+.filtres button[aria-pressed=true] { background: var(--bleu); color: white; }
+.voyage { background: white; border-radius: 14px; padding: 22px; margin-bottom: 16px; box-shadow: 0 3px 10px #41260c0c; }
+.voyage small { color: #655f58; }
+.voyage strong { border-radius: 20px; padding: 4px 12px; font-size: .875rem; background: #fff1cd; color: #79500c; }
+.voyage .confirmee { color: #185744; background: #dcf4ea; }
+.voyage .annulee { color: #75362e; background: #fae7e3; }
+.voyage h2 { margin: 10px 0; }
+.voyage h2 a { text-decoration: none; }
+.voyage h2 a:hover { text-decoration: underline; }
+.actions { border-top: 1px solid #eee4d6; margin-top: 16px; padding-top: 14px; }
+.actions span { margin-right: auto; }
+.actions button { color: #903420; background: none; border: none; text-decoration: underline; padding: 8px 0; }

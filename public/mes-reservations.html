@@ -5,30 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mes réservations – noryatravel</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/espace.css">
 </head>
 <body>
   <header id="entete"></header>
-
-  <main class="container">
-    <h1>Mes réservations</h1>
-    <p id="message" class="message"></p>
-
-    <div class="tableau-defilant">
-      <table id="tableau" class="tableau" hidden>
-        <thead>
-          <tr>
-              <th>Circuit</th><th>Départ</th><th>Retour</th>
-              <th>Personnes</th><th>Total</th><th>Statut</th><th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="corps-tableau"></tbody>
-      </table>
+  <main class="container espace">
+    <div class="ligne">
+      <h1>Mes réservations</h1>
+      <a href="circuits.html">Explorer les circuits →</a>
     </div>
+    <p id="message" role="status">Chargement…</p>
+    <div class="filtres" hidden role="group" aria-label="Filtrer les réservations">
+      <button value="toutes" aria-pressed="true">Toutes</button>
+      <button value="en_attente" aria-pressed="false">En attente</button>
+      <button value="confirmee" aria-pressed="false">Confirmées</button>
+      <button value="annulee" aria-pressed="false">Annulées</button>
+    </div>
+    <section id="liste" aria-label="Réservations"></section>
+    <template id="voyage">
+      <article class="voyage">
+        <div class="ligne"><small></small><strong></strong></div>
+        <h2><a></a></h2>
+        <div class="ligne"><p class="dates"></p><b></b></div>
+        <div class="ligne actions">
+          <span></span>
+          <a class="bouton" hidden>Payer</a>
+          <button hidden>Annuler la réservation</button>
+        </div>
+      </article>
+    </template>
   </main>
-
   <footer id="pied"></footer>
-
   <script src="js/layout.js"></script>
+  <script src="js/espace.js"></script>
   <script src="js/mes-reservations.js"></script>
 </body>
 </html>
